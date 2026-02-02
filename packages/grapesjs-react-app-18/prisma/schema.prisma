@@ -1,0 +1,42 @@
+// Prisma schema for MongoDB to replace Firestore
+generator client {
+  provider = "prisma-client-js"
+    previewFeatures = ["tracing"]
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+// Model for storing the latest version reference for each subdomain
+model Project {
+  id            String   @id @default(auto()) @map("_id") @db.ObjectId
+  subdomain     String   @unique
+  latestVersion String?
+  lastUpdated   DateTime @default(now())
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  // Relations
+  versions      Version[]
+  @@map("projects")
+}
+
+// Model for storing versioned project data
+model Version {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  versionId   String   // e.g., "v1", "v2"
+  subdomain   String
+  projectData Json     // The actual GrapesJS project data
+  timestamp   DateTime @default(now())
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relations
+  projectId   String
+  project     Project  @relation(fields: [projectId], references: [id])
+
+  @@unique([subdomain, versionId])
+  @@map("versions")
+}

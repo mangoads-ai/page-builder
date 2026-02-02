@@ -1,0 +1,159 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+select {
+  line-height: initial;
+}
+
+/* Ensure full height for editor */
+.gjs-default-editor,
+.gjs-custom-editor {
+  height: 100vh !important;
+  width: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1;
+}
+
+/* Make sure the editor canvas takes full available space */
+.gjs-editor {
+  height: 100% !important;
+  width: 100% !important;
+  flex: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.gjs-cv-canvas {
+  height: 100% !important;
+  width: 100% !important;
+  min-height: 100vh !important;
+  flex: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: auto !important; /* Allow scrolling */
+}
+
+/* Ensure the iframe takes full size */
+.gjs-cv-canvas iframe {
+  height: 100% !important;
+  width: 100% !important;
+  border: none !important;
+  flex: 1 !important;
+}
+
+/* Ensure panels have proper height */
+.gjs-pn-panel {
+  height: 100% !important;
+}
+
+/* Style the export button */
+.btn-export {
+  background-color: #10b981 !important;
+  color: white !important;
+  border: none !important;
+  padding: 8px 16px !important;
+  border-radius: 4px !important;
+  cursor: pointer !important;
+  font-weight: 500 !important;
+}
+
+.btn-export:hover {
+  background-color: #059669 !important;
+}
+
+/* Style for panel buttons */
+.panel__basic-actions {
+  padding: 10px;
+  background: #f8f9fa;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.panel__basic-actions .gjs-pn-btn {
+  margin-right: 5px;
+  padding: 5px 10px;
+  border: 1px solid #ccc;
+  background: white;
+  cursor: pointer;
+}
+
+/* Ensure the app container takes full height */
+#root {
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Make sure the main app container takes full height */
+.flex-col.h-screen {
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.flex-grow.overflow-hidden {
+  flex: 1;
+  overflow: auto; /* Allow scrolling */
+  display: flex;
+  flex-direction: column;
+}
+
+/* Additional styles for full height canvas */
+.gjs-frame-wrapper {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* Center the iframe horizontally */
+  align-items: center; /* Center the iframe vertically */
+}
+
+.gjs-frame-wrapper iframe {
+  height: 100% !important;
+  width: 100% !important;
+  flex: 1 !important;
+  border: none !important;
+  min-height: 100vh !important;
+}
+
+/* Fix for canvas height issue */
+.gjs-custom-editor-canvas {
+  flex: 1 !important;
+  height: 100% !important;
+  min-height: 100vh !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: auto !important; /* Allow scrolling */
+}
+
+/* Allow scrolling for the entire page */
+body {
+  overflow: auto !important;
+}
+
+/* Toolbar icon sizing */
+.gjs-top-sidebar button {
+  padding: 0.25rem 0.5rem !important;
+  min-width: auto !important;
+}
+
+.gjs-top-sidebar button .mdi-icon {
+  width: 1rem !important;
+  height: 1rem !important;
+}
+
+/* Right sidebar tab icon sizing */
+.gjs-right-sidebar .MuiTab-root {
+  min-width: auto !important;
+  padding: 0.5rem 0.25rem !important;
+}
+
+.gjs-right-sidebar .MuiTab-root .mdi-icon {
+  width: 1rem !important;
+  height: 1rem !important;
+}

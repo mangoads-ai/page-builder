@@ -1,0 +1,69 @@
+.gjs-banner-component {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+  width: 100%;
+  max-width: 72rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 1.5rem;
+  height: 100%;
+  background-color: var(--color-primary-bg);
+}
+
+.gjs-bannner-title {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  font-family: var(--font-family-primary);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-xl);
+  line-height: 100%;
+  letter-spacing: 0%;
+  vertical-align: middle;
+  color: var(--color-primary-text);
+}
+
+.gjs-banner-box {
+  position: relative;
+  width: 100%;
+}
+
+.gjs-banner-image {
+  width: 100%;
+  height: 384px;
+  object-fit: cover;
+}
+
+.gjs-banner-content {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 44px 31px;
+  width: 456px;
+  height: 178px;
+  gap: 10px;
+  top: 103px;
+  left: 33px;
+  background-color: var(--color-light-bg);
+  border-radius: 12px;
+}
+
+.gjs-banner-logo {
+  width: 186px;
+  height: 24px;
+}
+
+.gjs-banner-text {
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-lg);
+  line-height: 140%;
+  letter-spacing: 13%;
+  vertical-align: middle;
+  width: 394px;
+  height: 56px;
+  color: var(--color-accent-text);
+}

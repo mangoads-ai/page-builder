@@ -1,0 +1,31 @@
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+model Project {
+  id            String   @id @default(auto()) @map("_id") @db.ObjectId
+  name          String   @unique
+  data          Json
+  versions      Version[]
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  @@map("projects")
+}
+
+model Version {
+  id            String   @id @default(auto()) @map("_id") @db.ObjectId
+  projectId     String   @db.ObjectId
+  project       Project  @relation(fields: [projectId], references: [id])
+  versionNumber Int
+  data          Json
+  isLatest      Boolean  @default(false)
+  createdAt     DateTime @default(now())
+  @@map("versions")
+  @@index([projectId])
+}

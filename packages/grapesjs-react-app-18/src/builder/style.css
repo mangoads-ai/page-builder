@@ -1,0 +1,1288 @@
+/* Basic Reset */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  height: 100vh;
+  width: 100vw;
+  overflow: auto; /* Allow scrolling */
+}
+
+html {
+  height: 100%;
+  width: 100%;
+}
+
+/* Ensure full height for editor */
+.gjs-default-editor,
+.gjs-custom-editor {
+  height: 100vh !important;
+  width: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1;
+}
+
+/* Make sure the editor canvas takes full available space */
+.gjs-editor {
+  height: 100% !important;
+  width: 100% !important;
+  flex: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.gjs-cv-canvas {
+  height: 100% !important;
+  width: 100% !important;
+  min-height: 100vh !important;
+  flex: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: auto !important; /* Allow scrolling */
+}
+
+/* Ensure the iframe takes full size */
+.gjs-cv-canvas iframe {
+  height: 100% !important;
+  width: 100% !important;
+  border: none !important;
+  display: block;
+  flex: 1 !important;
+}
+
+/* Ensure panels have proper height */
+.gjs-pn-panel {
+  height: 100% !important;
+}
+
+/* Style the export button */
+.btn-export {
+  background-color: #10b981 !important;
+  color: white !important;
+  border: none !important;
+  padding: 8px 16px !important;
+  border-radius: 4px !important;
+  cursor: pointer !important;
+  font-weight: 500 !important;
+}
+
+.btn-export:hover {
+  background-color: #059669 !important;
+}
+
+/* Style for panel buttons */
+.panel__basic-actions {
+  padding: 10px;
+  background: #f8f9fa;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.panel__basic-actions .gjs-pn-btn {
+  margin-right: 5px;
+  padding: 5px 10px;
+  border: 1px solid #ccc;
+  background: white;
+  cursor: pointer;
+}
+
+/* Ensure the app container takes full height */
+#root {
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Make sure the main app container takes full height */
+.flex-col.h-screen {
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.flex-grow.overflow-hidden {
+  flex: 1;
+  overflow: auto; /* Allow scrolling */
+  display: flex;
+  flex-direction: column;
+}
+
+/* Additional styles for full height canvas */
+.gjs-frame-wrapper {
+  height: 100%;
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* Center the iframe horizontally */
+  align-items: center; /* Center the iframe vertically */
+}
+
+.gjs-frame-wrapper iframe {
+  height: 100% !important;
+  width: 100% !important;
+  flex: 1 !important;
+  border: none !important;
+  min-height: 100vh !important;
+}
+
+/* Fix for canvas height issue */
+.gjs-custom-editor-canvas {
+  flex: 1 !important;
+  height: 100% !important;
+  min-height: 100vh !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: auto !important; /* Allow scrolling */
+}
+
+/* Toolbar icon sizing */
+.gjs-top-sidebar button {
+  padding: 0.25rem 0.5rem !important;
+  min-width: auto !important;
+}
+
+.gjs-top-sidebar button .mdi-icon {
+  width: 1rem !important;
+  height: 1rem !important;
+}
+
+/* Right sidebar tab icon sizing */
+.gjs-right-sidebar .MuiTab-root {
+  min-width: auto !important;
+  padding: 0.5rem 0.25rem !important;
+}
+
+.gjs-right-sidebar .MuiTab-root .mdi-icon {
+  width: 1rem !important;
+  height: 1rem !important;
+}
+
+/* Component selection icon sizing */
+.gjs-clm-selected .mdi-icon,
+.gjs-clm-selected-parent .mdi-icon,
+.gjs-clm-freezed .mdi-icon {
+  width: 16px !important;
+  height: 16px !important;
+}
+
+.gjs-clm-selected,
+.gjs-clm-selected-parent,
+.gjs-clm-freezed {
+  font-size: 16px !important;
+}
+
+/* Code editor modal styles */
+.gjs-mdl-dialog {
+  width: 90% !important;
+  max-width: 1200px !important;
+  height: 90% !important;
+  max-height: 800px !important;
+}
+
+.gjs-mdl-dialog .gjs-mdl-header {
+  padding: 15px 20px !important;
+  border-bottom: 1px solid #e0e0e0 !important;
+}
+
+.gjs-mdl-dialog .gjs-mdl-content {
+  padding: 0 !important;
+  height: calc(100% - 60px) !important;
+}
+
+.gjs-mdl-dialog .gjs-mdl-btn-close {
+  position: absolute !important;
+  top: 10px !important;
+  right: 10px !important;
+  cursor: pointer !important;
+  font-size: 24px !important;
+  color: #666 !important;
+}
+
+.gjs-mdl-dialog .gjs-mdl-btn-close:hover {
+  color: #333 !important;
+}
+
+/* Code editor split layout styles */
+.gjs-mdl-dialog .gjs-mdl-content .CodeMirror {
+  display: inline-block !important;
+  width: 50% !important;
+  float: left !important;
+}
+
+.gjs-mdl-dialog .gjs-mdl-content .CodeMirror:nth-child(2) {
+  border-left: 1px solid #e0e0e0 !important;
+}
+
+/* Clear floats after CodeMirror editors */
+.gjs-mdl-dialog .gjs-mdl-content::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+/* Carousel Component Styles */
+.gjs-carousel-component {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  height: 400px !important;
+  display: block !important;
+}
+
+.gjs-carousel-container {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  height: 100%;
+  display: block !important;
+}
+
+.gjs-carousel-slides {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: block !important;
+}
+
+.gjs-carousel-slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: none !important;
+}
+
+.gjs-carousel-slide.active {
+  display: block !important;
+}
+
+.gjs-carousel-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gjs-carousel-controls {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem;
+  z-index: 10;
+}
+
+.gjs-carousel-prev,
+.gjs-carousel-next {
+  background-color: rgba(0, 0, 0, 0.5);
+  color: white;
+  border-radius: 9999px;
+  width: 2.5rem;
+  height: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  border: none;
+  padding: 0;
+}
+
+.gjs-carousel-prev:hover,
+.gjs-carousel-next:hover {
+  background-color: rgba(0, 0, 0, 0.75);
+  transform: scale(1.05);
+}
+
+.gjs-carousel-indicators {
+  position: absolute;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.5rem;
+  z-index: 10;
+}
+
+.gjs-carousel-indicator {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.5);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  border: none;
+  padding: 0;
+}
+
+.gjs-carousel-indicator:hover,
+.gjs-carousel-indicator.active {
+  background-color: rgba(255, 255, 255, 1);
+  transform: scale(1.2);
+}
+
+.gjs-carousel-indicator.active {
+  background-color: white !important;
+}
+
+/* Custom Navbar Component Styles */
+.gjs-custom-navbar-component {
+  width: 100%;
+  display: block !important;
+}
+
+.gjs-custom-navbar {
+  width: 100%;
+  background-color: white;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  display: block !important;
+}
+
+.gjs-custom-navbar-component .group:hover .absolute {
+  opacity: 1;
+  visibility: visible;
+}
+
+.gjs-custom-navbar .max-w-7xl {
+  max-width: 80rem;
+}
+
+.gjs-custom-navbar .mx-auto {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.gjs-custom-navbar .px-4 {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.gjs-custom-navbar .sm\:px-6 {
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+.gjs-custom-navbar .lg\:px-8 {
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+
+.gjs-custom-navbar .flex {
+  display: flex;
+}
+
+.gjs-custom-navbar .items-center {
+  align-items: center;
+}
+
+.gjs-custom-navbar .justify-between {
+  justify-content: space-between;
+}
+
+.gjs-custom-navbar .h-16 {
+  height: 4rem;
+}
+
+.gjs-custom-navbar .flex-shrink-0 {
+  flex-shrink: 0;
+}
+
+.gjs-custom-navbar .font-bold {
+  font-weight: 700;
+}
+
+.gjs-custom-navbar .text-xl {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+}
+
+.gjs-custom-navbar .text-gray-800 {
+  color: #1f2937;
+}
+
+.gjs-custom-navbar .hidden {
+  display: none;
+}
+
+.gjs-custom-navbar .md\:flex {
+  display: flex;
+}
+
+.gjs-custom-navbar .items-center {
+  align-items: center;
+}
+
+.gjs-custom-navbar .space-x-6 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-x-revers: 0;
+  margin-right: calc(1.5rem * var(--tw-space-x-revers));
+  margin-left: calc(1.5rem * calc(1 - var(--tw-space-x-revers)));
+}
+
+.gjs-custom-navbar .relative {
+  position: relative;
+}
+
+/* Fix dropdown hover behavior */
+.gjs-custom-navbar .group:hover .opacity-0 {
+  opacity: 1;
+}
+
+.gjs-custom-navbar .group:hover .invisible {
+  visibility: visible;
+}
+
+.gjs-custom-navbar .absolute {
+  position: absolute;
+}
+
+.gjs-custom-navbar .right-0 {
+  right: 0;
+}
+
+.gjs-custom-navbar .mt-2 {
+  margin-top: 0.5rem;
+}
+
+.gjs-custom-navbar .w-48 {
+  width: 12rem;
+}
+
+.gjs-custom-navbar .bg-white {
+  background-color: #ffffff;
+}
+
+.gjs-custom-navbar .rounded-md {
+  border-radius: 0.375rem;
+}
+
+.gjs-custom-navbar .shadow-lg {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+.gjs-custom-navbar .py-1 {
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+}
+
+.gjs-custom-navbar .opacity-0 {
+  opacity: 0;
+}
+
+.gjs-custom-navbar .invisible {
+  visibility: hidden;
+}
+
+.gjs-custom-navbar .transition-all {
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 300ms;
+}
+
+.gjs-custom-navbar .duration-300 {
+  transition-duration: 300ms;
+}
+
+.gjs-custom-navbar .z-50 {
+  z-index: 50;
+}
+
+.gjs-custom-navbar .block {
+  display: block;
+}
+
+.gjs-custom-navbar .px-4 {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.gjs-custom-navbar .py-2 {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.gjs-custom-navbar .text-sm {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.gjs-custom-navbar .text-gray-700 {
+  color: #374151;
+}
+
+.gjs-custom-navbar .hover\:bg-gray-100:hover {
+  background-color: #f3f4f6;
+}
+
+.gjs-custom-navbar .ml-1 {
+  margin-left: 0.25rem;
+}
+
+.gjs-custom-navbar .w-4 {
+  width: 1rem;
+}
+
+.gjs-custom-navbar .h-4 {
+  height: 1rem;
+}
+
+.gjs-custom-navbar .text-gray-700 {
+  color: #374151;
+}
+
+.gjs-custom-navbar .hover\:text-gray-900:hover {
+  color: #111827;
+}
+
+.gjs-custom-navbar .px-3 {
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+}
+
+.gjs-custom-navbar .py-2 {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.gjs-custom-navbar .rounded-md {
+  border-radius: 0.375rem;
+}
+
+.gjs-custom-navbar .text-sm {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.gjs-custom-navbar .font-medium {
+  font-weight: 500;
+}
+
+.gjs-custom-navbar .flex {
+  display: flex;
+}
+
+.gjs-custom-navbar .items-center {
+  align-items: center;
+}
+
+.gjs-custom-navbar .bg-blue-600 {
+  background-color: #2563eb;
+}
+
+.gjs-custom-navbar .hover\:bg-blue-700:hover {
+  background-color: #1d4ed8;
+}
+
+.gjs-custom-navbar .text-white {
+  color: #ffffff;
+}
+
+.gjs-custom-navbar .px-4 {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.gjs-custom-navbar .py-2 {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.gjs-custom-navbar .rounded-md {
+  border-radius: 0.375rem;
+}
+
+.gjs-custom-navbar .text-sm {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.gjs-custom-navbar .font-medium {
+  font-weight: 500;
+}
+
+.gjs-custom-navbar .transition-colors {
+  transition-property: background-color, border-color, color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+@media (max-width: 768px) {
+  .gjs-custom-navbar-component .md\:flex {
+    display: none;
+  }
+}
+
+/* Car Model Grid Component Styles */
+.gjs-car-model-grid-component {
+  width: 100%;
+  height: 100%;
+  display: block !important;
+}
+
+.gjs-car-model-grid-container {
+  width: 100%;
+  border-radius: 0.5rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  padding: 1.5rem;
+  background: linear-gradient(to bottom right, #f9fafb, #f3f4f6);
+  height: 100%;
+  display: block !important;
+}
+
+/* Exported version - remove padding and height for exported components */
+.gjs-exported .gjs-car-model-grid-container {
+  padding: 0;
+  height: auto;
+}
+
+.gjs-car-model-grid-items {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  height: 100%;
+  display: grid !important;
+}
+
+/* Exported version - adjust grid items for exported components */
+.gjs-exported .gjs-car-model-grid-items {
+  height: auto;
+  gap: 1rem;
+}
+
+.gjs-car-model-item {
+  background-color: white !important;
+  border-radius: 0.75rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  transition: all 0.3s ease;
+  height: 100%;
+  display: block !important;
+}
+
+/* Exported version - adjust car model items for exported components */
+.gjs-exported .gjs-car-model-item {
+  height: auto;
+}
+
+.gjs-car-model-item:hover {
+  transform: scale(1.05);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.gjs-car-model-image {
+  width: 100%;
+  height: 12rem;
+  overflow: hidden;
+  display: block !important;
+}
+
+/* Exported version - adjust image height for exported components */
+.gjs-exported .gjs-car-model-image {
+  height: auto;
+}
+
+.gjs-car-model-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gjs-car-model-details {
+  padding: 1.5rem;
+}
+
+/* Exported version - adjust padding for exported components */
+.gjs-exported .gjs-car-model-details {
+  padding: 1rem;
+}
+
+.gjs-car-model-grid .text-2xl {
+  font-size: 1.5rem;
+  line-height: 2rem;
+}
+
+.gjs-car-model-grid .font-bold {
+  font-weight: 700;
+}
+
+.gjs-car-model-grid .text-gray-800 {
+  color: #1f2937;
+}
+
+.gjs-car-model-grid .mb-6 {
+  margin-bottom: 1.5rem;
+}
+
+/* Exported version - reduce margin for exported components */
+.gjs-exported .gjs-car-model-grid .mb-6 {
+  margin-bottom: 0.75rem;
+}
+
+.gjs-car-model-grid .text-center {
+  text-align: center;
+}
+
+.gjs-car-model-grid .text-lg {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+}
+
+.gjs-car-model-grid .text-gray-600 {
+  color: #4b5563;
+}
+
+.gjs-car-model-grid .mb-3 {
+  margin-bottom: 0.75rem;
+}
+
+/* Exported version - reduce margin for exported components */
+.gjs-exported .gjs-car-model-grid .mb-3 {
+  margin-bottom: 0.5rem;
+}
+
+@media (max-width: 768px) {
+  .gjs-car-model-grid-items {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Certified Used Cars Component Styles */
+.gjs-certified-used-cars-component {
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+}
+
+.gjs-certified-used-cars {
+  width: 100%;
+  max-width: 72rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 1.5rem;
+  height: 100%;
+}
+
+.gjs-upper-half {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  height: 100%;
+}
+
+.gjs-left-section {
+  background-color: #f3f4f6;
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.gjs-right-section {
+  background-color: #eff6ff;
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+  border: 1px solid #dbeafe;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.gjs-seal-logo {
+  background-color: #d1d5db;
+  border: 2px dashed #9ca3af;
+  border-radius: 0.75rem;
+  width: 4rem;
+  height: 4rem;
+  margin-right: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gjs-car-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.gjs-car-item {
+  background-color: white;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+  transition: all 0.3s ease;
+}
+
+.gjs-car-item:hover {
+  transform: translateY(-0.25rem);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.gjs-car-image {
+  width: 100%;
+  height: 10rem;
+  overflow: hidden;
+}
+
+.gjs-car-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gjs-car-details {
+  padding: 1rem;
+}
+
+@media (max-width: 768px) {
+  .gjs-upper-half {
+    grid-template-columns: 1fr;
+  }
+  
+  .gjs-car-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* General Component Styles */
+.transition-transform {
+  transition-property: transform;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 300ms;
+}
+
+.hover\:scale-105:hover {
+  transform: scale(1.05);
+}
+
+.bg-blue-600 {
+  background-color: #2563eb;
+}
+
+.hover\:bg-blue-700:hover {
+  background-color: #1d4ed8;
+}
+
+.text-white {
+  color: #ffffff;
+}
+
+.px-4 {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.py-2 {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.rounded-md {
+  border-radius: 0.375rem;
+}
+
+.text-sm {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.font-medium {
+  font-weight: 500;
+}
+
+.transition-colors {
+  transition-property: background-color, border-color, color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+.shadow-sm {
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.bg-white {
+  background-color: #ffffff;
+}
+
+.text-gray-800 {
+  color: #1f2937;
+}
+
+.font-bold {
+  font-weight: 700;
+}
+
+.text-xl {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+}
+
+.flex {
+  display: flex;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.h-16 {
+  height: 4rem;
+}
+
+.relative {
+  position: relative;
+}
+
+.group:hover .opacity-0 {
+  opacity: 1;
+}
+
+.group:hover .invisible {
+  visibility: visible;
+}
+
+.absolute {
+  position: absolute;
+}
+
+.right-0 {
+  right: 0;
+}
+
+.mt-2 {
+  margin-top: 0.5rem;
+}
+
+.w-48 {
+  width: 12rem;
+}
+
+.rounded-md {
+  border-radius: 0.375rem;
+}
+
+.shadow-lg {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+.py-1 {
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+}
+
+.opacity-0 {
+  opacity: 0;
+}
+
+.invisible {
+  visibility: hidden;
+}
+
+.transition-all {
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 300ms;
+}
+
+.duration-300 {
+  transition-duration: 300ms;
+}
+
+.z-50 {
+  z-index: 50;
+}
+
+.block {
+  display: block;
+}
+
+.px-4 {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.py-2 {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.text-sm {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.text-gray-700 {
+  color: #374151;
+}
+
+.hover\:bg-gray-100:hover {
+  background-color: #f3f4f6;
+}
+
+.gjs-custom-navbar.dark .hover\:bg-gray-100:hover {
+  background-color: #374151 !important; /* gray-700 */
+}
+
+.ml-1 {
+  margin-left: 0.25rem;
+}
+
+.w-4 {
+  width: 1rem;
+}
+
+.h-4 {
+  height: 1rem;
+}
+
+.flex {
+  display: flex;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.text-gray-700 {
+  color: #374151;
+}
+
+.hover\:text-gray-900:hover {
+  color: #111827;
+}
+
+.px-3 {
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+}
+
+.py-2 {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.rounded-md {
+  border-radius: 0.375rem;
+}
+
+.text-sm {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.font-medium {
+  font-weight: 500;
+}
+
+.flex {
+  display: flex;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.space-x-6 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-x-revers: 0;
+  margin-right: calc(1.5rem * var(--tw-space-x-revers));
+  margin-left: calc(1.5rem * calc(1 - var(--tw-space-x-revers)));
+}
+
+.hidden {
+  display: none;
+}
+
+.md\:flex {
+  display: flex;
+}
+
+.max-w-7xl {
+  max-width: 80rem;
+}
+
+.mx-auto {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.px-4 {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.sm\:px-6 {
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+.lg\:px-8 {
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+
+.flex-shrink-0 {
+  flex-shrink: 0;
+}
+
+.text-2xl {
+  font-size: 1.5rem;
+  line-height: 2rem;
+}
+
+.mb-2 {
+  margin-bottom: 0.5rem;
+}
+
+.text-gray-600 {
+  color: #4b5563;
+}
+
+.bg-gray-100 {
+  background-color: #f3f4f6;
+}
+
+.p-6 {
+  padding: 1.5rem;
+}
+
+.rounded-lg {
+  border-radius: 0.5rem;
+}
+
+.shadow-sm {
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.bg-blue-50 {
+  background-color: #eff6ff;
+}
+
+.border {
+  border-width: 1px;
+}
+
+.border-blue-200 {
+  border-color: #dbeafe;
+}
+
+.items-start {
+  align-items: flex-start;
+}
+
+.mr-4 {
+  margin-right: 1rem;
+}
+
+.text-lg {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+}
+
+.space-y-1 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-y-revers: 0;
+  margin-top: calc(0.25rem * calc(1 - var(--tw-space-y-revers)));
+  margin-bottom: calc(0.25rem * var(--tw-space-y-revers));
+}
+
+.text-sm {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.text-xs {
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.text-gray-500 {
+  color: #6b7280;
+}
+
+.text-xl {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+}
+
+.mb-4 {
+  margin-bottom: 1rem;
+}
+
+.grid {
+  display: grid;
+}
+
+.grid-cols-1 {
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+.sm\:grid-cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.lg\:grid-cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.gap-6 {
+  gap: 1.5rem;
+}
+
+.w-full {
+  width: 100%;
+}
+
+.h-40 {
+  height: 10rem;
+}
+
+.overflow-hidden {
+  overflow: hidden;
+}
+
+.border-gray-200 {
+  border-color: #e5e7eb;
+}
+
+.transition-transform {
+  transition-property: transform;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 300ms;
+}
+
+.hover\:scale-105:hover {
+  transform: scale(1.05);
+}
+
+.p-4 {
+  padding: 1rem;
+}
+
+.font-bold {
+  font-weight: 700;
+}
+
+.text-sm {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.mb-2 {
+  margin-bottom: 0.5rem;
+}
+
+.justify-between {
+  justify-content: space-between;
+}

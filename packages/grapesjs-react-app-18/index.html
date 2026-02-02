@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GrapesJS React</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet">
+
+    <!-- Load GrapesJS core first -->
+    <script src="https://unpkg.com/grapesjs@0.22.5/dist/grapes.min.js"></script>
+    <!-- Load Firebase and Firestore for GrapesJS Firestore plugin -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <!-- Load other plugins after core and Firebase -->
+    <script src="https://unpkg.com/grapesjs-component-countdown"></script>
+    <script src="https://unpkg.com/grapesjs-plugin-forms"></script>
+    <!-- Load SocialWall SDK -->
+    <script src="https://cdn.live2.ai/assets/social-wall-sdk/latest/live2ai-embed-sdk.js"></script>
+    <!-- Load Social Stories SDK -->
+    <script src="https://cdn.live2.ai/assets/sdk/latest/live2ai-embed-sdk.js"></script>
+    <!-- Load Branching SDK -->
+    <script src="https://storage.googleapis.com/uploads-live2ai-dev/assets/sdk/l1-branching/live2ai-embed-sdk-10.js"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

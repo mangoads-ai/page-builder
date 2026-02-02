@@ -1,0 +1,58 @@
+:root {
+    /* Colors */
+    --color-primary-bg: #191A1F;
+    --color-secondary-bg: #1E1F24;
+    --color-tertiary-bg: #1f2937;
+    --color-accent-bg: #1e3a8a;
+    --color-light-bg: #FFFFFF;
+
+    --color-primary-text: #FFFFFF;
+    --color-secondary-text: #BEBEBE;
+    --color-tertiary-text: #d1d5db;
+    --color-quaternary-text: #534D4C;
+    --color-accent-text: #044187;
+
+    --color-success: #80BD23;
+    --color-light-gray: #D9D9D9;
+    --color-medium-gray: #9ca3af;
+    --color-dark-gray: #4b5563;
+    --color-black: #000000;
+
+    --color-border-dark: #0E372E;
+    --color-border-light: #dbeafe;
+
+    /* Typography */
+    --font-family-primary: 'Lato', sans-serif;
+
+    /* Font Sizes */
+    --font-size-xs: 10px;
+    --font-size-sm: 12px;
+    --font-size-base: 14px;
+    --font-size-lg: 20px;
+    --font-size-xl: 32px;
+
+    /* Font Weights */
+    --font-weight-light: 300;
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+}
+
+.gjs-banner-component{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap:20px;
+    width: 100%;
+  max-width: 72rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 1.5rem;
+  height: 100%;
+  background-color: var(--color-primary-bg);
+}
+
+*{
+    font-family: var(--font-family-primary);
+}
